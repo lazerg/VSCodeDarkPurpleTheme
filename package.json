@@ -1,0 +1,62 @@
+{
+  "name": "vscode-dark-purple-theme",
+  "displayName": "Dark Purple Revived",
+  "description": "A dark theme in purple tones, kept up to date for current Visual Studio Code.",
+  "version": "1.0.0",
+  "publisher": "lazerg",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "vscode": "^1.129.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "color-theme",
+    "purple",
+    "dark purple",
+    "islands",
+    "jetbrains",
+    "modern ui"
+  ],
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#2F2F40",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lazerg/VSCodeDarkPurpleTheme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lazerg/VSCodeDarkPurpleTheme/issues"
+  },
+  "homepage": "https://github.com/lazerg/VSCodeDarkPurpleTheme#readme",
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Dark Purple Islands",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-purple-islands-color-theme.json"
+      },
+      {
+        "label": "Dark Purple",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-purple-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "validate": "node scripts/validate-themes.mjs",
+    "package": "npm run validate && npx --yes @vscode/vsce package"
+  }
+}

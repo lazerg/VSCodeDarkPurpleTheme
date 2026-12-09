@@ -1,0 +1,44 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Dark Purple Islands",
+  "type": "dark",
+  "include": "./dark-purple-color-theme.json",
+  "semanticHighlighting": true,
+  "colors": {
+    "modernUI.shellBackground": "#2F2F40",
+    "modernUI.inactiveShellBackground": "#2A2A39",
+    "surface.background": "#1D1D26",
+    "surface.foreground": "#D0D0D9",
+    "surface.border": "#1D1D26",
+    "modernSash.gripForeground": "#9A97A866",
+    "modernActivityBar.background": "#1D1D26",
+    "modernActivityBar.inactiveBackground": "#1D1D26",
+    "modernActivityBar.border": "#1D1D26",
+
+    "titleBar.activeBackground": "#2F2F40",
+    "titleBar.inactiveBackground": "#2A2A39",
+    "titleBar.border": "#00000000",
+    "statusBar.background": "#2F2F40",
+    "statusBar.noFolderBackground": "#2F2F40",
+    "statusBar.border": "#00000000",
+
+    "activityBar.background": "#1D1D26",
+    "activityBar.border": "#00000000",
+    "sideBar.background": "#1D1D26",
+    "sideBar.border": "#00000000",
+    "sideBarSectionHeader.background": "#252533",
+    "sideBarSectionHeader.border": "#00000000",
+    "sideBarActivityBarTop.border": "#00000000",
+    "panel.background": "#1D1D26",
+    "panel.border": "#00000000",
+    "panelSection.border": "#2F2F40",
+    "panelSectionHeader.background": "#252533",
+    "panelSectionHeader.border": "#00000000",
+
+    "editorGroup.border": "#2F2F40",
+    "editorGroupHeader.tabsBorder": "#403F52",
+    "tab.border": "#1D1D26",
+    "tab.lastPinnedBorder": "#403F52",
+    "debugToolBar.background": "#2C2C3B"
+  }
+}
