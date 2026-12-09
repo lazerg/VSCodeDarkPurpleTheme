@@ -1,0 +1,28 @@
+name: Publish
+
+# Publishes to the Visual Studio Marketplace with Trusted Publishing (OIDC),
+# so no Personal Access Token is stored. Run it manually from the Actions tab.
+# Requires a Trusted Publishing policy on the `lazerg` publisher that points
+# at this repository and this workflow file (publish.yml).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate themes and manifest
+        run: node scripts/validate-themes.mjs
+      - name: Publish to Visual Studio Marketplace
+        run: npx --yes @vscode/vsce publish --oidc
