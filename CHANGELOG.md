@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+The next release is 2.0.0, a major version, because of the breaking change below.
+
+### Breaking
+
+- One theme only: **Purple Premium Islands**. The "Dark Purple" theme is removed and "Dark Purple Islands" is renamed. If you had either one selected, VS Code falls back to its default theme after the update; pick **Purple Premium Islands** under **Preferences: Color Theme**. The extension ID `lazerg.vscode-dark-purple-theme` is unchanged, so the update arrives as usual
+- Rename any `workbench.colorCustomizations` or `editor.tokenColorCustomizations` blocks scoped to `[Dark Purple]` or `[Dark Purple Islands]` to `[Purple Premium Islands]`
+
+### Changed
+
+- Display name is now **Purple Premium** (formerly Dark Purple Islands / Dark Purple Revived); the old names stay as keywords
+- The theme is one self-contained file, `themes/purple-premium-islands-color-theme.json`
+- Purple accents from one small scale: strong `#A66BE0` for focus lines and active indicators, text `#B98AEC` for links and picker group labels, fill `#713A91` for focused list rows, subtle `#4B3970` for unfocused selection and active items, a hover wash, `#E3D6F5` for text on buttons, and `#D9A6FF` / `#EBD1FF` for matched letters. Window and card colors, syntax colors, editor selection, find matches, badges and the cursor are unchanged
+- Active editor tabs are marked with a top line instead of an underline in both groups (`tab.activeBorderTop` `#A66BE0`, `tab.unfocusedActiveBorderTop` `#784299`). With the modern UI's connected tabs, VS Code only reads these from user color customizations; README and SETUP.md show the block to add
+- The focused setting row uses a light 30% wash
+- Without floating cards (modern UI off or compact density), the activity bar gets a thin `#403F52` separator
+- README and SETUP.md: one theme, the new names, how the theme looks with cards off, and the tab line block
+
 ## [1.1.0] - 2026-12-24
 
 ### Added
@@ -38,7 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Workbench colors for the editor, tabs, side bar, activity bar, panel, terminal (all 16 ANSI colors), status bar, title bar, lists, inputs, buttons, notifications, diff editor, Git decorations and more
 - A dependency-free validation script, `scripts/validate-themes.mjs`
 
-[Unreleased]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/tag/v1.0.0
+[Unreleased]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/lazerg/VSCodePurplePremiumIslands/releases/tag/v1.0.0

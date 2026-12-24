@@ -120,35 +120,29 @@ function checkTheme(rel, expectedName) {
   return data;
 }
 
-/** Resolves "include" chains the way VS Code does: included values first, then this file's values on top. */
-function resolve_(rel, seen = []) {
-  if (seen.includes(rel)) throw new Error(`include cycle: ${[...seen, rel].join(' -> ')}`);
+/** Loads a contributed theme. It must be self-contained: no "include". */
+function load_(rel) {
   const file = loadJson(rel);
   if (!file) return { colors: {}, tokenColors: [], semanticTokenColors: {} };
   const { data } = file;
-  let base = { colors: {}, tokenColors: [], semanticTokenColors: {} };
-  if (data.include) {
-    const target = join(dirname(rel), data.include).split('\\').join('/');
-    if (!existsSync(join(root, target))) fail(`${rel}: include "${data.include}" does not exist`);
-    else base = resolve_(target, [...seen, rel]);
-  }
+  if (data.include) fail(`${rel}: must be self-contained, found "include": "${data.include}"`);
   return {
-    colors: { ...base.colors, ...data.colors },
-    tokenColors: [...base.tokenColors, ...(data.tokenColors ?? [])],
-    semanticTokenColors: { ...base.semanticTokenColors, ...data.semanticTokenColors },
+    colors: { ...data.colors },
+    tokenColors: [...(data.tokenColors ?? [])],
+    semanticTokenColors: { ...data.semanticTokenColors },
   };
 }
 
 // --- package.json --------------------------------------------------------------------------------
 const pkgFile = loadJson('package.json');
 const pkg = pkgFile?.data ?? {};
-const expectedThemes = { 'Dark Purple Islands': null, 'Dark Purple': null };
+const expectedThemes = { 'Purple Premium Islands': null };
 const resolved = {};
 
 if (pkgFile) {
   const expect = {
     name: 'vscode-dark-purple-theme',
-    displayName: 'Dark Purple Islands',
+    displayName: 'Purple Premium',
     publisher: 'lazerg',
     version: '1.1.0',
     license: 'MIT',
@@ -162,14 +156,14 @@ if (pkgFile) {
   if (!/theme/i.test(pkg.description ?? '')) fail('package.json: description should contain the word "theme"');
   if (pkg.main || pkg.activationEvents) fail('package.json: a theme-only extension must not declare main/activationEvents');
   const themes = pkg.contributes?.themes ?? [];
-  if (themes.length !== 2) fail(`package.json: expected 2 contributed themes, found ${themes.length}`);
+  if (themes.length !== 1) fail(`package.json: expected 1 contributed theme, found ${themes.length}`);
   for (const t of themes) {
     if (!(t.label in expectedThemes)) fail(`package.json: unexpected theme label "${t.label}"`);
     if (t.uiTheme !== 'vs-dark') fail(`package.json: theme "${t.label}" must use uiTheme "vs-dark"`);
     if (!existsSync(join(root, t.path))) fail(`package.json: theme path ${t.path} does not exist`);
     else if (t.label in expectedThemes) {
       checkTheme(t.path.replace(/^\.\//, ''), t.label);
-      resolved[t.label] = resolve_(t.path.replace(/^\.\//, ''));
+      resolved[t.label] = load_(t.path.replace(/^\.\//, ''));
     }
   }
   for (const label of Object.keys(expectedThemes)) if (!resolved[label]) fail(`package.json: theme "${label}" is not contributed`);
@@ -193,16 +187,8 @@ if (pkgFile) {
 // --- merged theme checks -------------------------------------------------------------------------
 for (const [label, theme] of Object.entries(resolved)) {
   for (const key of REQUIRED_COLORS) if (!(key in theme.colors)) fail(`${label}: required color "${key}" is not defined`);
-  if (!theme.tokenColors.length) fail(`${label}: no tokenColors after resolving includes`);
-  if (!Object.keys(theme.semanticTokenColors).length) fail(`${label}: no semanticTokenColors after resolving includes`);
-}
-if (resolved['Dark Purple'] && resolved['Dark Purple Islands']) {
-  const a = JSON.stringify(resolved['Dark Purple'].tokenColors) + JSON.stringify(resolved['Dark Purple'].semanticTokenColors);
-  const b = JSON.stringify(resolved['Dark Purple Islands'].tokenColors) + JSON.stringify(resolved['Dark Purple Islands'].semanticTokenColors);
-  if (a !== b) fail('the two variants must share identical syntax colors');
-  if (resolved['Dark Purple'].colors['editor.background'] !== resolved['Dark Purple Islands'].colors['editor.background']) {
-    fail('both variants must use the same editor background');
-  }
+  if (!theme.tokenColors.length) fail(`${label}: no tokenColors`);
+  if (!Object.keys(theme.semanticTokenColors).length) fail(`${label}: no semanticTokenColors`);
 }
 
 // --- repository files ----------------------------------------------------------------------------
@@ -211,7 +197,7 @@ for (const f of ['README.md', 'CHANGELOG.md', 'LICENSE', '.vscodeignore', '.giti
 }
 if (existsSync(join(root, 'README.md')) && pkg.description) {
   const readme = read('README.md');
-  if (!readme.startsWith('# Dark Purple Islands')) fail('README.md: must start with "# Dark Purple Islands"');
+  if (!readme.startsWith('# Purple Premium')) fail('README.md: must start with "# Purple Premium"');
   if (!readme.includes(pkg.description)) fail('README.md: must contain the package.json description verbatim');
   if (!readme.includes('Olga Berdnikova')) fail('README.md: credit to Olga Berdnikova is missing');
 }

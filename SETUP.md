@@ -1,8 +1,8 @@
-# Get the full Dark Purple Islands look
+# Get the full Purple Premium Islands look
 
 ## What this is
 
-The screenshot in the README shows the Dark Purple Islands theme together with some editor settings, a font and two icon extensions. A colour theme alone only sets colours. This guide adds the rest by changing your **user settings**, installing **a few extensions** and, if you want, **one font** (JetBrains Mono). It never touches your keybindings, operating system settings, accounts or project files.
+The screenshot in the README shows the Purple Premium Islands theme together with some editor settings, a font and two icon extensions. A colour theme alone only sets colours. This guide adds the rest by changing your **user settings**, installing **a few extensions** and, if you want, **one font** (JetBrains Mono). It never touches your keybindings, operating system settings, accounts or project files.
 
 The floating islands need VS Code 1.129 or newer. Some settings need newer versions; the table in the prompt lists them.
 
@@ -18,7 +18,7 @@ If you'd rather not use an agent, follow [Do it by hand](#no-agent-do-it-by-hand
 
 ````text
 Goal: make my code editor look like the screenshot in the README of
-github.com/lazerg/VSCodeDarkPurpleTheme: the "Dark Purple Islands" colour theme
+github.com/lazerg/VSCodePurplePremiumIslands: the "Purple Premium Islands" colour theme
 with floating rounded panels, the JetBrains Mono font, JetBrains-style icons and
 a calmer Markdown view. This is an appearance-only change. You don't need to
 read the repository; everything you need is below.
@@ -102,30 +102,44 @@ Show me this list, let me choose any combination, then show exactly what will
 change (keys with old and new values, extensions, font) and wait for my yes.
 
 [1] Core: the theme plus the islands layout
-    Extension: lazerg.vscode-dark-purple-theme (version 1.0.1 or newer)
+    Extension: lazerg.vscode-dark-purple-theme, display name "Purple Premium"
+    (version 2.0.0 or newer; older versions call the theme "Dark Purple Islands")
       - Marketplace editors (VS Code, VS Code Insiders): install it by ID, then
         check the version with `<cli> --list-extensions --show-versions`.
-        The Marketplace may still serve 1.0.0, so say in the Step 3 summary
-        that a .vsix download may be needed, and ask for it there.
+        The Marketplace may still serve an older version, so say in the Step 3
+        summary that a .vsix download may be needed, and ask for it there.
       - VSCodium, Cursor, Windsurf (Open VSX): the theme is not on Open VSX,
         so the .vsix is the only way.
       - The .vsix: download
-        https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/download/v1.0.1/vscode-dark-purple-theme-1.0.1.vsix
+        https://github.com/lazerg/VSCodePurplePremiumIslands/releases/download/v2.0.0/vscode-dark-purple-theme-2.0.0.vsix
         and check its SHA-256 (shasum -a 256 on macOS, sha256sum on Linux,
         Get-FileHash in PowerShell). It must be
-        c50a602eca83f55d3decb9031d6b1e1eb921046e3ec32c73f91876819d72fa9b
+        SHA256_PENDING_V2
         If it differs, delete the file and stop. Otherwise run
         `<cli> --install-extension <downloaded file> --force`. It may print
         only a Node deprecation warning, so confirm with --list-extensions.
-      - If I say no to the download, keep 1.0.0: it also has "Dark Purple
-        Islands", just with older colours, so the settings below still work.
+      - If I say no to the download and keep an older version, use
+        "Dark Purple Islands" as the colorTheme value and leave out the
+        colorCustomizations block below: "Purple Premium Islands" only exists
+        from 2.0.0 on.
     Settings:
-      "workbench.colorTheme": "Dark Purple Islands",
+      "workbench.colorTheme": "Purple Premium Islands",
       "workbench.experimental.modernUI": true,
       "window.density.layout": "default",
-      "workbench.sizeCustomizations": { "panels.spacing": 6, "panels.cornerRadius": 8 }
+      "workbench.sizeCustomizations": { "panels.spacing": 6, "panels.cornerRadius": 8 },
+      "workbench.colorCustomizations": {
+        "[Purple Premium Islands]": {
+          "tab.activeBorderTop": "#A66BE0",
+          "tab.unfocusedActiveBorderTop": "#784299"
+        }
+      }
+    If "workbench.colorCustomizations" already exists, add the
+    "[Purple Premium Islands]" block inside it and keep everything else there.
     Why: the islands are drawn only when the modern UI is on AND the density
-    is "default". The theme can't switch either one on.
+    is "default". The theme can't switch either one on. The colorCustomizations
+    block draws the purple line on the active editor tab: with the modern UI's
+    connected tabs, VS Code reads that line only from user colour
+    customizations, never from a theme.
 
 [2] Font: JetBrains Mono
     First check if it is already installed (these commands don't fail when
@@ -220,7 +234,7 @@ Make the backup, then apply only the parts I chose, following the safety rules.
    (track quotes and escapes, so "https://..." inside a value survives), then
    parse. If it doesn't parse, restore the backup and tell me.
 2. Run `<cli> --list-extensions --show-versions` and confirm every extension
-   I chose is there (theme at 1.0.1 or newer).
+   I chose is there (theme at 2.0.0 or newer).
 3. Ask me to quit the editor completely and start it again (a window reload is
    not enough for fonts and some layout settings).
 4. Tell me what I should now see, in one sentence. For Core: "dark rounded
@@ -237,7 +251,7 @@ font was already there).
 ## No agent? Do it by hand
 
 1. Check your VS Code version under **Code > About** (macOS) or **Help > About** (Windows, Linux). The islands need 1.129 or newer.
-2. Install the theme: open the Extensions view, search for **Dark Purple Islands** (`lazerg.vscode-dark-purple-theme`) and install it. If the version shown is older than 1.0.1, download `vscode-dark-purple-theme-1.0.1.vsix` from the [v1.0.1 GitHub release](https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/tag/v1.0.1) and run **Extensions: Install from VSIX...**.
+2. Install the theme: open the Extensions view, search for **Purple Premium** (`lazerg.vscode-dark-purple-theme`) and install it. If the version shown is older than 2.0.0, download `vscode-dark-purple-theme-2.0.0.vsix` from the [v2.0.0 GitHub release](https://github.com/lazerg/VSCodePurplePremiumIslands/releases/tag/v2.0.0) and run **Extensions: Install from VSIX...**.
 3. Optional: install **JetBrains Icon Theme** (`chadalen.vscode-jetbrains-icon-theme`) and **JetBrains Product Icon Theme** (`fogio.jetbrains-product-icon-theme`).
 4. Optional: install JetBrains Mono with one of the commands in the prompt above, or from [jetbrains.com/lp/mono](https://www.jetbrains.com/lp/mono/). Install only one kind of font file (see [Troubleshooting](#troubleshooting)).
 5. Run **Preferences: Open User Settings (JSON)**, make a copy of the file, then add the settings below. Keep your own keys and comments. Leave out any group you don't want, and drop keys your version doesn't support.
@@ -246,12 +260,20 @@ font was already there).
 ```jsonc
 {
   // Core: theme and islands layout
-  "workbench.colorTheme": "Dark Purple Islands",
+  "workbench.colorTheme": "Purple Premium Islands",
   "workbench.experimental.modernUI": true,          // VS Code 1.129+
   "window.density.layout": "default",               // VS Code 1.136+
   "workbench.sizeCustomizations": {                 // VS Code 1.147+
     "panels.spacing": 6,
     "panels.cornerRadius": 8
+  },
+  // Purple line on the active editor tab. With connected tabs, VS Code reads
+  // it only from your own color customizations, not from the theme.
+  "workbench.colorCustomizations": {
+    "[Purple Premium Islands]": {
+      "tab.activeBorderTop": "#A66BE0",
+      "tab.unfocusedActiveBorderTop": "#784299"
+    }
   },
 
   // Font (use Consolas on Windows or 'DejaVu Sans Mono' on Linux instead of Menlo)
@@ -320,8 +342,10 @@ A few things in the screenshot are window layout that VS Code remembers by itsel
 
 **The layout is flat: no gaps, no rounded corners.** The modern UI is off, or the density is compact. Check that `"workbench.experimental.modernUI": true` and `"window.density.layout": "default"` are both in your user settings, then restart VS Code fully.
 
+**No purple line on the active editor tab.** With the modern UI's connected tabs, VS Code draws that line only from your own `workbench.colorCustomizations`, not from the theme. Add the `"[Purple Premium Islands]"` block from the settings above.
+
 **Text looks too heavy or bold.** Both the variable (`JetBrainsMono[wght].ttf`) and the static (`JetBrainsMono-Regular.ttf` and so on) font files are installed, and the system picks the wrong one. Keep one kind: move the other files out of your fonts folder, then restart VS Code.
 
 **Boxes around inline code in Markdown.** That is the code-span decoration of the Markdown All in One extension, not the theme. Set `"markdown.extension.theming.decoration.renderCodeSpan": false`.
 
-**The editor is a fork (VSCodium, Cursor, Windsurf) or older than VS Code 1.129.** The theme's colours work, but the floating islands need the VS Code Modern UI. Forks that haven't adopted it show the flat layout. The theme isn't on Open VSX, so install the `.vsix` from the [v1.0.1 GitHub release](https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/tag/v1.0.1).
+**The editor is a fork (VSCodium, Cursor, Windsurf) or older than VS Code 1.129.** The theme's colours work, but the floating islands need the VS Code Modern UI. Forks that haven't adopted it show the flat layout. The theme isn't on Open VSX, so install the `.vsix` from the [v2.0.0 GitHub release](https://github.com/lazerg/VSCodePurplePremiumIslands/releases/tag/v2.0.0).
