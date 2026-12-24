@@ -2,8 +2,6 @@
 
 A dark theme in purple tones, kept up to date for current Visual Studio Code.
 
-Formerly Dark Purple Revived.
-
 ![VS Code with the Dark Purple Islands theme: dark rounded panels for the file tree, two editors and a terminal, floating on a lighter purple window](images/screenshot-islands.png)
 
 *Dark Purple Islands with the full setup from [SETUP.md](SETUP.md). The status bar buttons on the right are personal and not part of the setup.*
