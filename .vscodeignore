@@ -4,3 +4,4 @@ scripts/**
 images/icon.svg
 .gitignore
 *.vsix
+images/screenshot-*.png
