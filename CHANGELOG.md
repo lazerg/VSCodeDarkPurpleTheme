@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
+### Changed
+
+- Islands: the activity bar and the side bar are one card again (`modernActivityBar.*` use the card color), the editor tab strip uses the editor color, and the status bar uses the slightly darker `#2C2C3B`, as in the JetBrains theme
+- Islands: `modernSideBar.border`, `modernActivityBar.border`, `modernPanel.border`, `editor.border` and `surface.border` are set explicitly to the card color so no card gets a default outline
+- Dark Purple: under the Modern UI layout the side bar, activity bar and panel cards blend into the window color and the editor is the one dark rounded card
+- Markdown (both variants): heading markers and list bullets are orange, heading text is blue-violet and regular weight, list item text and table text use the editor foreground, and table pipes are orange
+- README: documented the floating-card requirements (`workbench.experimental.modernUI` on and `window.density.layout` set to `default`), the `workbench.sizeCustomizations` gap and radius settings, a "Recommended settings" block, and how the Dark Purple variant looks under the Modern UI
+
 ## [1.0.0] - 2026-12-09
 
 ### Added
@@ -17,5 +27,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Workbench colors for the editor, tabs, side bar, activity bar, panel, terminal (all 16 ANSI colors), status bar, title bar, lists, inputs, buttons, notifications, diff editor, Git decorations and more
 - A dependency-free validation script, `scripts/validate-themes.mjs`
 
-[Unreleased]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/tag/v1.0.0

@@ -2,7 +2,7 @@
   "name": "vscode-dark-purple-theme",
   "displayName": "Dark Purple Revived",
   "description": "A dark theme in purple tones, kept up to date for current Visual Studio Code.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "lazerg",
   "license": "MIT",
   "private": false,

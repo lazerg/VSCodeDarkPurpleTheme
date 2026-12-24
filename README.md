@@ -49,8 +49,27 @@ Things to know:
   ```
 
 - With the Modern UI off, or in a VS Code version before 1.129, the Islands variant still works, but it falls back to a flat layout. Side bars, panel and editor share one dark color, with the lighter purple only on the title bar and status bar. The Modern UI color keys are ignored when they are not supported.
-- The variant does not set the corner radius or the gap size. VS Code owns those. `window.density.layout` set to `compact` removes the gaps and the rounded corners.
-- The standard **Dark Purple** variant also works under the Modern UI. It sets the window background to the same color as the side bars, so the layout looks like the classic one.
+- Floating cards are drawn only when `workbench.experimental.modernUI` is `true` **and** `window.density.layout` is `"default"`. With `"compact"` the cards are gapless and square. A theme cannot change either setting.
+- The gap between cards (default 4px) and the corner radius (default 8px) are user settings, not theme colors: `workbench.sizeCustomizations` accepts `panels.spacing` (0-16) and `panels.cornerRadius` (0-8). Themes and extensions cannot contribute sizes. The gutters at the window edge stay at 4px.
+- The activity bar is not a card here. It is painted with the window colors (`modernActivityBar.*`), so it sits on the lighter background like the JetBrains tool-window stripe, and its inactive icons are lightened to stay readable.
+- With compact density or the Modern UI off, the Islands variant is flat: there are no gaps and no rounded corners.
+- The standard **Dark Purple** variant also works under the Modern UI. It shows a dark rounded editor on the purple window, with the side bars blending into the window color. Set `"window.density.layout": "compact"` for the fully flat look.
+
+## Recommended settings
+
+For real floating islands, put this in your `settings.json`:
+
+```json
+{
+  "workbench.colorTheme": "Dark Purple Islands",
+  "workbench.experimental.modernUI": true,
+  "window.density.layout": "default",
+  "workbench.sizeCustomizations": {
+    "panels.spacing": 6,
+    "panels.cornerRadius": 8
+  }
+}
+```
 
 ## Credit
 

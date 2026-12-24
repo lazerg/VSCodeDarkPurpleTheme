@@ -14,12 +14,15 @@
     "modernActivityBar.background": "#1D1D26",
     "modernActivityBar.inactiveBackground": "#1D1D26",
     "modernActivityBar.border": "#1D1D26",
+    "modernSideBar.border": "#1D1D26",
+    "modernPanel.border": "#1D1D26",
+    "editor.border": "#1D1D26",
 
     "titleBar.activeBackground": "#2F2F40",
     "titleBar.inactiveBackground": "#2A2A39",
     "titleBar.border": "#00000000",
-    "statusBar.background": "#2F2F40",
-    "statusBar.noFolderBackground": "#2F2F40",
+    "statusBar.background": "#2C2C3B",
+    "statusBar.noFolderBackground": "#2C2C3B",
     "statusBar.border": "#00000000",
 
     "activityBar.background": "#1D1D26",
@@ -36,6 +39,8 @@
     "panelSectionHeader.border": "#00000000",
 
     "editorGroup.border": "#2F2F40",
+    "editorGroupHeader.tabsBackground": "#1D1D26",
+    "editorGroupHeader.connectedTabsBackground": "#1D1D26",
     "editorGroupHeader.tabsBorder": "#403F52",
     "tab.border": "#1D1D26",
     "tab.lastPinnedBorder": "#403F52",
