@@ -114,7 +114,7 @@ change (keys with old and new values, extensions, font) and wait for my yes.
         https://github.com/lazerg/VSCodePurplePremiumIslands/releases/download/v2.0.0/vscode-dark-purple-theme-2.0.0.vsix
         and check its SHA-256 (shasum -a 256 on macOS, sha256sum on Linux,
         Get-FileHash in PowerShell). It must be
-        SHA256_PENDING_V2
+        2c4452cae9ae57b81df61fcca7f26fe155a325af94e006ecd32de9b16ff1a20f
         If it differs, delete the file and stop. Otherwise run
         `<cli> --install-extension <downloaded file> --force`. It may print
         only a Node deprecation warning, so confirm with --list-extensions.

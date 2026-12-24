@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-The next release is 2.0.0, a major version, because of the breaking change below.
+## [2.0.0] - 2026-12-24
+
+A major version, because of the breaking change below.
 
 ### Breaking
 
@@ -55,7 +57,8 @@ The next release is 2.0.0, a major version, because of the breaking change below
 - Workbench colors for the editor, tabs, side bar, activity bar, panel, terminal (all 16 ANSI colors), status bar, title bar, lists, inputs, buttons, notifications, diff editor, Git decorations and more
 - A dependency-free validation script, `scripts/validate-themes.mjs`
 
-[Unreleased]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/v1.0.1...v1.1.0
-[1.0.1]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/lazerg/VSCodePurplePremiumIslands/releases/tag/v1.0.0
+[Unreleased]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/d5c768a...v2.0.0
+[1.1.0]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/v1.0.1...d5c768a
+[1.0.1]: https://github.com/lazerg/VSCodePurplePremiumIslands/compare/b5f8b6f...v1.0.1
+[1.0.0]: https://github.com/lazerg/VSCodePurplePremiumIslands/tree/b5f8b6f

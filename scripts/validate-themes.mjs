@@ -144,7 +144,7 @@ if (pkgFile) {
     name: 'vscode-dark-purple-theme',
     displayName: 'Purple Premium',
     publisher: 'lazerg',
-    version: '1.1.0',
+    version: '2.0.0',
     license: 'MIT',
   };
   for (const [k, v] of Object.entries(expect)) if (pkg[k] !== v) fail(`package.json: "${k}" must be "${v}"`);
@@ -206,8 +206,8 @@ if (existsSync(join(root, 'LICENSE'))) {
   if (!license.includes('MIT License')) fail('LICENSE: not an MIT license');
   if (!license.includes('lazerg')) fail('LICENSE: missing lazerg copyright line');
 }
-if (existsSync(join(root, 'CHANGELOG.md')) && !/## \[1\.1\.0\]/.test(read('CHANGELOG.md'))) {
-  fail('CHANGELOG.md: missing a [1.1.0] entry');
+if (existsSync(join(root, 'CHANGELOG.md')) && !/## \[2\.0\.0\]/.test(read('CHANGELOG.md'))) {
+  fail('CHANGELOG.md: missing a [2.0.0] entry');
 }
 
 if (errors.length) {
