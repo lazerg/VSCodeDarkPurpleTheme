@@ -4,14 +4,6 @@
 
 The screenshot in the README shows the Dark Purple Islands theme together with some editor settings, a font and two icon extensions. A colour theme alone only sets colours. This guide adds the rest by changing your **user settings**, installing **a few extensions** and, if you want, **one font** (JetBrains Mono). It never touches your keybindings, operating system settings, accounts or project files.
 
-## Tested on
-
-| Platform | Editor | Status |
-| --- | --- | --- |
-| macOS 27.2.1 (Apple silicon) | VS Code 1.151.1 | Run on 2026-12-24 in a clean, isolated VS Code instance |
-| Windows 10 / 11 | VS Code | Checked by reading, not run |
-| Linux (Debian, Ubuntu, Fedora, Arch) | VS Code | Checked by reading, not run |
-
 The floating islands need VS Code 1.129 or newer. Some settings need newer versions; the table in the prompt lists them.
 
 ## How to use
