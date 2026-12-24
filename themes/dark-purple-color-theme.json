@@ -28,7 +28,11 @@
     "modernUI.inactiveShellBackground": "#2C2C3B",
     "surface.background": "#2C2C3B",
     "surface.foreground": "#D0D0D9",
-    "surface.border": "#1A1721",
+    "surface.border": "#2C2C3B",
+    "modernSideBar.border": "#2C2C3B",
+    "modernActivityBar.border": "#2C2C3B",
+    "modernPanel.border": "#2C2C3B",
+    "editor.border": "#1D1D26",
     "modernSash.gripForeground": "#9A97A866",
 
     "button.background": "#6B388F",
@@ -868,7 +872,22 @@
     {
       "name": "Markdown headings",
       "scope": ["markup.heading", "markup.heading entity.name", "entity.name.section"],
-      "settings": { "foreground": "#E6967A", "fontStyle": "bold" }
+      "settings": { "foreground": "#93A6F5", "fontStyle": "" }
+    },
+    {
+      "name": "Markdown heading markers",
+      "scope": ["punctuation.definition.heading.markdown"],
+      "settings": { "foreground": "#E6967A", "fontStyle": "" }
+    },
+    {
+      "name": "Markdown list item text",
+      "scope": ["markup.list.unnumbered.markdown", "markup.list.numbered.markdown"],
+      "settings": { "foreground": "#C9C9D1", "fontStyle": "" }
+    },
+    {
+      "name": "Markdown table punctuation",
+      "scope": ["punctuation.definition.table.markdown", "punctuation.separator.table.markdown"],
+      "settings": { "foreground": "#E6967A" }
     },
     {
       "name": "Markdown bold",
@@ -902,8 +921,8 @@
     },
     {
       "name": "Markdown list markers",
-      "scope": ["markup.list", "punctuation.definition.list"],
-      "settings": { "foreground": "#E0957B" }
+      "scope": ["markup.list", "punctuation.definition.list", "punctuation.definition.list.begin.markdown"],
+      "settings": { "foreground": "#E6967A" }
     },
     {
       "name": "Diff inserted",
