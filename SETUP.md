@@ -245,7 +245,7 @@ font was already there).
 ## No agent? Do it by hand
 
 1. Check your VS Code version under **Code > About** (macOS) or **Help > About** (Windows, Linux). The islands need 1.129 or newer.
-2. Install the theme: open the Extensions view, search for **Dark Purple Revived** (`lazerg.vscode-dark-purple-theme`) and install it. If the version shown is older than 1.0.1, download `vscode-dark-purple-theme-1.0.1.vsix` from the [v1.0.1 GitHub release](https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/tag/v1.0.1) and run **Extensions: Install from VSIX...**.
+2. Install the theme: open the Extensions view, search for **Dark Purple Islands** (`lazerg.vscode-dark-purple-theme`) and install it. If the version shown is older than 1.0.1, download `vscode-dark-purple-theme-1.0.1.vsix` from the [v1.0.1 GitHub release](https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/tag/v1.0.1) and run **Extensions: Install from VSIX...**.
 3. Optional: install **JetBrains Icon Theme** (`chadalen.vscode-jetbrains-icon-theme`) and **JetBrains Product Icon Theme** (`fogio.jetbrains-product-icon-theme`).
 4. Optional: install JetBrains Mono with one of the commands in the prompt above, or from [jetbrains.com/lp/mono](https://www.jetbrains.com/lp/mono/). Install only one kind of font file (see [Troubleshooting](#troubleshooting)).
 5. Run **Preferences: Open User Settings (JSON)**, make a copy of the file, then add the settings below. Keep your own keys and comments. Leave out any group you don't want, and drop keys your version doesn't support.

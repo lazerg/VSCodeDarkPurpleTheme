@@ -1,6 +1,8 @@
-# Dark Purple Revived
+# Dark Purple Islands
 
 A dark theme in purple tones, kept up to date for current Visual Studio Code.
+
+Formerly Dark Purple Revived.
 
 ![VS Code with the Dark Purple Islands theme: dark rounded panels for the file tree, two editors and a terminal, floating on a lighter purple window](images/screenshot-islands.png)
 
@@ -22,7 +24,7 @@ To switch, open the Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`), run **Pre
 ## Install
 
 1. Open the Extensions view in VS Code.
-2. Search for **Dark Purple Revived** and click **Install**. You can also open it on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=lazerg.vscode-dark-purple-theme).
+2. Search for **Dark Purple Islands** and click **Install**. You can also open it on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=lazerg.vscode-dark-purple-theme).
 3. Run **Preferences: Color Theme** and pick **Dark Purple Islands** or **Dark Purple**.
 
 You need VS Code 1.129 or newer for the islands; older versions get the colors with a flat layout.

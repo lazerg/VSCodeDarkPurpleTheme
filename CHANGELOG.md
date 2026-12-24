@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The extension's display name is now **Dark Purple Islands** (formerly Dark Purple Revived). The extension ID `lazerg.vscode-dark-purple-theme` and the theme names "Dark Purple Islands" and "Dark Purple" are unchanged, so installs and settings keep working. "dark purple revived" is a keyword, so the old name still finds it
 - README: a new screenshot with a caption, a "Get this exact look" section that separates what the theme gives from what the settings and extensions add, the minimum VS Code version for each layout setting, and install notes for the GitHub release `.vsix` (the theme is not on Open VSX)
 
 ## [1.0.1] - 2026-12-24

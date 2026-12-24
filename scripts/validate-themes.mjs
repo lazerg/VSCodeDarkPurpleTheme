@@ -148,7 +148,7 @@ const resolved = {};
 if (pkgFile) {
   const expect = {
     name: 'vscode-dark-purple-theme',
-    displayName: 'Dark Purple Revived',
+    displayName: 'Dark Purple Islands',
     publisher: 'lazerg',
     version: '1.0.1',
     license: 'MIT',
@@ -211,7 +211,7 @@ for (const f of ['README.md', 'CHANGELOG.md', 'LICENSE', '.vscodeignore', '.giti
 }
 if (existsSync(join(root, 'README.md')) && pkg.description) {
   const readme = read('README.md');
-  if (!readme.startsWith('# Dark Purple Revived')) fail('README.md: must start with "# Dark Purple Revived"');
+  if (!readme.startsWith('# Dark Purple Islands')) fail('README.md: must start with "# Dark Purple Islands"');
   if (!readme.includes(pkg.description)) fail('README.md: must contain the package.json description verbatim');
   if (!readme.includes('Olga Berdnikova')) fail('README.md: credit to Olga Berdnikova is missing');
 }
