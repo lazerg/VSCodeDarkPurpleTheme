@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `SETUP.md`: a prompt to paste into your own coding agent (Windows, macOS or Linux), plus manual steps, to reproduce the full look from the screenshot: theme, islands layout, JetBrains Mono, icon extensions, editor and Markdown settings, with backup, version checks, undo and troubleshooting
+
+### Changed
+
+- README: a new screenshot with a caption, a "Get this exact look" section that separates what the theme gives from what the settings and extensions add, the minimum VS Code version for each layout setting, and install notes for the GitHub release `.vsix` (the theme is not on Open VSX)
+
 ## [1.0.1] - 2026-12-24
 
 ### Changed
