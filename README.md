@@ -29,7 +29,7 @@ You need VS Code 1.129 or newer for the islands; older versions get the colors w
 
 If the Marketplace shows a version older than 1.0.1, or you use an editor that installs from Open VSX (VSCodium, Cursor, Windsurf), download the `.vsix` from the [latest GitHub release](https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/latest) and run **Extensions: Install from VSIX...**. The theme is not on Open VSX.
 
-Prefer to build it yourself? Clone this repository, run `npm run package`, then `code --install-extension vscode-dark-purple-theme-1.0.1.vsix`. To try it without installing, open the repository in VS Code and press `F5`.
+Prefer to build it yourself? Clone this repository, run `npm run package`, then `code --install-extension vscode-dark-purple-theme-1.1.0.vsix`. To try it without installing, open the repository in VS Code and press `F5`.
 
 ## Get this exact look
 

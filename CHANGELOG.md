@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
 ### Added
 
 - `SETUP.md`: a prompt to paste into your own coding agent (Windows, macOS or Linux), plus manual steps, to reproduce the full look from the screenshot: theme, islands layout, JetBrains Mono, icon extensions, editor and Markdown settings, with backup, version checks, undo and troubleshooting
@@ -36,6 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Workbench colors for the editor, tabs, side bar, activity bar, panel, terminal (all 16 ANSI colors), status bar, title bar, lists, inputs, buttons, notifications, diff editor, Git decorations and more
 - A dependency-free validation script, `scripts/validate-themes.mjs`
 
-[Unreleased]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/lazerg/VSCodeDarkPurpleTheme/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/tag/v1.0.0

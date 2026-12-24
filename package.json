@@ -2,7 +2,7 @@
   "name": "vscode-dark-purple-theme",
   "displayName": "Dark Purple Islands",
   "description": "A dark theme in purple tones, kept up to date for current Visual Studio Code.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publisher": "lazerg",
   "license": "MIT",
   "private": false,
