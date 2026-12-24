@@ -148,9 +148,9 @@ const resolved = {};
 if (pkgFile) {
   const expect = {
     name: 'vscode-dark-purple-theme',
-    displayName: 'Dark Purple Revived',
+    displayName: 'Dark Purple Islands',
     publisher: 'lazerg',
-    version: '1.0.1',
+    version: '1.1.0',
     license: 'MIT',
   };
   for (const [k, v] of Object.entries(expect)) if (pkg[k] !== v) fail(`package.json: "${k}" must be "${v}"`);
@@ -211,7 +211,7 @@ for (const f of ['README.md', 'CHANGELOG.md', 'LICENSE', '.vscodeignore', '.giti
 }
 if (existsSync(join(root, 'README.md')) && pkg.description) {
   const readme = read('README.md');
-  if (!readme.startsWith('# Dark Purple Revived')) fail('README.md: must start with "# Dark Purple Revived"');
+  if (!readme.startsWith('# Dark Purple Islands')) fail('README.md: must start with "# Dark Purple Islands"');
   if (!readme.includes(pkg.description)) fail('README.md: must contain the package.json description verbatim');
   if (!readme.includes('Olga Berdnikova')) fail('README.md: credit to Olga Berdnikova is missing');
 }
@@ -220,8 +220,8 @@ if (existsSync(join(root, 'LICENSE'))) {
   if (!license.includes('MIT License')) fail('LICENSE: not an MIT license');
   if (!license.includes('lazerg')) fail('LICENSE: missing lazerg copyright line');
 }
-if (existsSync(join(root, 'CHANGELOG.md')) && !/## \[1\.0\.1\]/.test(read('CHANGELOG.md'))) {
-  fail('CHANGELOG.md: missing a [1.0.1] entry');
+if (existsSync(join(root, 'CHANGELOG.md')) && !/## \[1\.1\.0\]/.test(read('CHANGELOG.md'))) {
+  fail('CHANGELOG.md: missing a [1.1.0] entry');
 }
 
 if (errors.length) {

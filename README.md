@@ -1,8 +1,10 @@
-# Dark Purple Revived
+# Dark Purple Islands
 
 A dark theme in purple tones, kept up to date for current Visual Studio Code.
 
-![Dark Purple Islands in VS Code](images/screenshot-islands.png)
+![VS Code with the Dark Purple Islands theme: dark rounded panels for the file tree, two editors and a terminal, floating on a lighter purple window](images/screenshot-islands.png)
+
+*Dark Purple Islands with the full setup from [SETUP.md](SETUP.md). The status bar buttons on the right are personal and not part of the setup.*
 
 It is a port of the [Dark Purple Revived](https://plugins.jetbrains.com/plugin/36236-dark-purple-revived) theme for JetBrains IDEs, so if you like how PhpStorm or WebStorm look in purple, VS Code can look the same. Every color, from the window chrome to the syntax highlighting, comes from the JetBrains theme files.
 
@@ -12,7 +14,7 @@ You get two variants. They share the same syntax colors, so code looks identical
 
 | Variant | What it looks like |
 | --- | --- |
-| **Dark Purple Islands** | Dark rounded "islands" (side bar, editor, panel) floating on a lighter purple window, like the new JetBrains UI. This is the one in the screenshot. |
+| **Dark Purple Islands** | Dark rounded "islands" (side bar, editor, panel) floating on a lighter purple window, like the new JetBrains UI. This is the one in the screenshot, with the settings from [Get this exact look](#get-this-exact-look). |
 | **Dark Purple** | A dark rounded editor on the purple window, with the side bars blending into the background. Switch to compact density for a fully flat look. |
 
 To switch, open the Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`), run **Preferences: Color Theme** and pick a variant.
@@ -20,16 +22,28 @@ To switch, open the Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`), run **Pre
 ## Install
 
 1. Open the Extensions view in VS Code.
-2. Search for **Dark Purple Revived** and click **Install**. You can also open it on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=lazerg.vscode-dark-purple-theme).
+2. Search for **Dark Purple Islands** and click **Install**. You can also open it on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=lazerg.vscode-dark-purple-theme).
 3. Run **Preferences: Color Theme** and pick **Dark Purple Islands** or **Dark Purple**.
 
-You need VS Code 1.129 or newer.
+You need VS Code 1.129 or newer for the islands; older versions get the colors with a flat layout.
 
-Prefer to build it yourself? Clone this repository, run `npm run package`, then `code --install-extension vscode-dark-purple-theme-1.0.1.vsix`. To try it without installing, open the repository in VS Code and press `F5`.
+If the Marketplace shows a version older than 1.0.1, or you use an editor that installs from Open VSX (VSCodium, Cursor, Windsurf), download the `.vsix` from the [latest GitHub release](https://github.com/lazerg/VSCodeDarkPurpleTheme/releases/latest) and run **Extensions: Install from VSIX...**. The theme is not on Open VSX.
 
-## Get the floating islands
+Prefer to build it yourself? Clone this repository, run `npm run package`, then `code --install-extension vscode-dark-purple-theme-1.1.0.vsix`. To try it without installing, open the repository in VS Code and press `F5`.
 
-The theme can't turn the island layout on by itself. VS Code draws floating cards only when two settings are right. Paste this into your `settings.json`:
+## Get this exact look
+
+**The theme alone** gives you the colors: the purple window, the dark editor and side bar, and the syntax highlighting. Everything else in the screenshot comes from VS Code settings and two icon extensions:
+
+- the floating islands with gaps and rounded corners (VS Code layout settings)
+- the JetBrains Mono font, larger line height and no ligatures
+- JetBrains-style file icons and UI icons (two extensions)
+- a quieter editor: no minimap, no bracket colors, sticky scroll, a ruler at 120
+- calmer Markdown editing: word wrap, no rulers or guides
+
+**[SETUP.md](SETUP.md)** has all of it, as a prompt you can paste into your own coding agent (Windows, macOS or Linux) or as steps to follow by hand.
+
+In a hurry? These four lines give you the floating islands. Paste them into your user `settings.json`:
 
 ```json
 {
@@ -43,13 +57,11 @@ The theme can't turn the island layout on by itself. VS Code draws floating card
 }
 ```
 
-What each line does:
+- `workbench.experimental.modernUI` (VS Code 1.129+) switches on the card layout. It is on by default in current VS Code, but it is rolled out through an experiment, so on some installs it can still be off.
+- `window.density.layout` (1.136+) must be `"default"`. With `"compact"` the cards lose their gaps and rounded corners and everything looks flat.
+- `workbench.sizeCustomizations` (1.147+) is optional. `panels.spacing` sets the gap between cards (0 to 16, default 4) and `panels.cornerRadius` sets how round they are (0 to 8, default 8).
 
-- `workbench.experimental.modernUI` switches on the card layout. It is on by default in current VS Code, but it is rolled out through an experiment, so on some installs it can still be off.
-- `window.density.layout` must be `"default"`. With `"compact"` the cards lose their gaps and rounded corners and everything looks flat.
-- `workbench.sizeCustomizations` is optional. `panels.spacing` sets the gap between cards (0 to 16, default 4) and `panels.cornerRadius` sets how round they are (0 to 8, default 8). These are user settings, so a theme can't change them for you.
-
-If your window looks flat, check these settings first. With compact density or the modern UI off, both variants fall back to a flat layout, and the theme still looks good, just without the floating cards.
+A theme can't change any of these for you. If your window looks flat, check them first, then quit and restart VS Code.
 
 ## How the Islands variant works
 
