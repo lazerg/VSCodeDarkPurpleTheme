@@ -6,3 +6,6 @@ images/icon.svg
 *.vsix
 images/screenshot-*.png
 SETUP.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/**
